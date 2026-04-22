@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thejashwini Nagaraj – Agentic Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070a0f;
+    --surface: #0d1117;
+    --card: #111820;
+    --border: #1e2d3d;
+    --accent: #00e5b0;
+    --accent2: #0099ff;
+    --accent3: #ff6b35;
+    --text: #e8edf3;
+    --muted: #7a90a8;
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+  }
+
+  /* GRID LINES BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,176,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,176,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NOISE OVERLAY */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(7, 10, 15, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 .name-main { display: block; color: var(--text); }
+  .hero h1 .name-accent {
+    display: block;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-family: var(--font-mono);
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+    color: var(--muted);
+    margin: 2rem 0 3rem;
+    max-width: 520px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: #070a0f;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  }
+
+  .btn-primary:hover {
+    background: #00ffcb;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--accent2);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--accent2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(0,153,255,0.1);
+    transform: translateY(-2px);
+  }
+
+  /* HERO STATS */
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat { }
+
+  .stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* FLOATING TECH PILLS */
+  .hero-tech-float {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    opacity: 0.65;
+  }
+
+  .tech-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    animation: floatPill 4s ease-in-out infinite;
+  }
+
+  .tech-pill:nth-child(2) { animation-delay: 0.5s; margin-left: 20px; }
+  .tech-pill:nth-child(3) { animation-delay: 1s; }
+  .tech-pill:nth-child(4) { animation-delay: 1.5s; margin-left: 15px; }
+  .tech-pill:nth-child(5) { animation-delay: 2s; }
+  .tech-pill:nth-child(6) { animation-delay: 2.5s; margin-left: 25px; }
+
+  @keyframes floatPill {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .tech-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    opacity: 1;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 3rem;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  /* EXPERTISE GRID */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .expertise-card {
+    background: var(--card);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .expertise-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .expertise-card:hover::before { transform: scaleX(1); }
+  .expertise-card:hover { background: #141e28; }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .card-desc {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tag.highlight {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,229,176,0.05);
+  }
+
+  .tag.blue {
+    border-color: var(--accent2);
+    color: var(--accent2);
+    background: rgba(0,153,255,0.05);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .project-card {
+    background: var(--card);
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    transition: background 0.3s;
+  }
+
+  .project-card:hover { background: #141e28; }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-desc {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 600px;
+  }
+
+  .project-outcome {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+
+  .project-outcome::before {
+    content: '→';
+    color: var(--accent);
+  }
+
+  .project-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-end;
+    min-width: 140px;
+  }
+
+  .stack-item {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    background: rgba(0,229,176,0.08);
+    border: 1px solid rgba(0,229,176,0.2);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .stack-item.blue {
+    background: rgba(0,153,255,0.08);
+    border-color: rgba(0,153,255,0.2);
+    color: var(--accent2);
+  }
+
+  .stack-item.orange {
+    background: rgba(255,107,53,0.08);
+    border-color: rgba(255,107,53,0.2);
+    color: var(--accent3);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 3rem;
+    padding-left: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s forwards;
+  }
+
+  .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+  .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+  .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+  .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+  .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -2.4rem;
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .timeline-period {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .timeline-role {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-company {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .timeline-bullets li {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+    padding-left: 1rem;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.65rem;
+  }
+
+  /* TOOLS */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .tool-card {
+    background: var(--card);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .tool-card:hover {
+    background: #141e28;
+    transform: translateY(-3px);
+  }
+
+  .tool-icon { font-size: 1.75rem; margin-bottom: 0.75rem; display: block; }
+
+  .tool-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+  }
+
+  .tool-type {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* CERTS */
+  .certs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .cert-badge:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .cert-icon { font-size: 1.2rem; }
+
+  .cert-name {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+
+  /* CONTACT */
+  .contact-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contact-info { }
+
+  .contact-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-title span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  .contact-detail .icon { color: var(--accent); font-size: 1rem; }
+
+  .contact-visual {
+    position: relative;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .orbit-ring {
+    position: absolute;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    animation: orbit 12s linear infinite;
+  }
+
+  .orbit-ring:nth-child(1) { width: 160px; height: 160px; animation-duration: 8s; }
+  .orbit-ring:nth-child(2) { width: 220px; height: 220px; animation-duration: 12s; animation-direction: reverse; }
+  .orbit-ring:nth-child(3) { width: 280px; height: 280px; animation-duration: 16s; }
+
+  .orbit-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .orbit-ring:nth-child(2) .orbit-dot { background: var(--accent2); }
+  .orbit-ring:nth-child(3) .orbit-dot { background: var(--accent3); }
+
+  @keyframes orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .orbit-center {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-text {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-tech-float { display: none; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-stack { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+    .contact-block { grid-template-columns: 1fr; padding: 2rem; gap: 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TN // Agentic Automation</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-tag">Integration Expert · Agentic AI · Automation</div>
+  <h1>
+    <span class="name-main">Thejashwini</span>
+    <span class="name-accent">Nagaraj</span>
+  </h1>
+  <p class="hero-title">
+    Building the future of enterprise automation — connecting intelligent systems through agentic AI, 
+    iPaaS platforms, and API-led architectures that scale.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">↓ View Projects</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Certifications</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Countries</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Workflows Automated</div>
+    </div>
+  </div>
+
+  <!-- FLOATING TECH PILLS -->
+  <div class="hero-tech-float">
+    <div class="tech-pill">Workato</div>
+    <div class="tech-pill">MuleSoft</div>
+    <div class="tech-pill">Zapier AI</div>
+    <div class="tech-pill">Agentic AI</div>
+    <div class="tech-pill">MCP Server</div>
+    <div class="tech-pill">Salesforce</div>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<section class="fade-in">
+  <div class="section-label">Core Expertise</div>
+  <h2 class="section-title">Where Automation<br>Meets Intelligence</h2>
+
+  <div class="expertise-grid">
+    <div class="expertise-card">
+      <span class="card-icon">🤖</span>
+      <div class="card-title">Agentic AI Systems</div>
+      <p class="card-desc">Designing and deploying AI agents that autonomously execute multi-step workflows — from IT troubleshooting to operational insights — using platforms like Workato Genie and MCP servers.</p>
+      <div class="card-tags">
+        <span class="tag highlight">Workato Genie</span>
+        <span class="tag highlight">MCP</span>
+        <span class="tag">AI Agents</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="expertise-card">
+      <span class="card-icon">⚡</span>
+      <div class="card-title">iPaaS Automation</div>
+      <p class="card-desc">Deep expertise in Workato and Zapier for building intelligent, no-code/low-code automation pipelines that connect cloud and on-premise enterprise systems at scale.</p>
+      <div class="card-tags">
+        <span class="tag highlight">Workato</span>
+        <span class="tag highlight">Zapier AI</span>
+        <span class="tag">Workflow Design</span>
+        <span class="tag">Triggers</span>
+      </div>
+    </div>
+
+    <div class="expertise-card">
+      <span class="card-icon">🔗</span>
+      <div class="card-title">API-Led Architecture</div>
+      <p class="card-desc">Architecting robust system, process, and experience API layers in MuleSoft — enabling reusable, composable integrations for advisor portals, financial systems, and CRM platforms.</p>
+      <div class="card-tags">
+        <span class="tag blue">MuleSoft</span>
+        <span class="tag blue">RAML</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Salesforce</span>
+      </div>
+    </div>
+
+    <div class="expertise-card">
+      <span class="card-icon">🏗️</span>
+      <div class="card-title">Enterprise Integration</div>
+      <p class="card-desc">End-to-end enterprise integration across SAP, Salesforce, Oracle, Snowflake, and cloud platforms — with a proven track record across financial services, healthcare, and maritime industries.</p>
+      <div class="card-tags">
+        <span class="tag">SAP</span>
+        <span class="tag">Oracle</span>
+        <span class="tag">Azure</span>
+        <span class="tag">BizTalk</span>
+      </div>
+    </div>
+
+    <div class="expertise-card">
+      <span class="card-icon">📡</span>
+      <div class="card-title">Real-Time Monitoring</div>
+      <p class="card-desc">Building proactive monitoring frameworks using Microsoft Teams and notification pipelines to give business stakeholders instant visibility into integration failures and SLA breaches.</p>
+      <div class="card-tags">
+        <span class="tag">MS Teams</span>
+        <span class="tag">Alerting</span>
+        <span class="tag">Observability</span>
+      </div>
+    </div>
+
+    <div class="expertise-card">
+      <span class="card-icon">🛡️</span>
+      <div class="card-title">Security & Compliance</div>
+      <p class="card-desc">Implementing HIPAA-compliant pipelines, OAuth 2.0 authentication, TLS security, and audit/compliance frameworks that ensure traceability and data integrity across all integrations.</p>
+      <div class="card-tags">
+        <span class="tag">OAuth 2.0</span>
+        <span class="tag">TLS</span>
+        <span class="tag">HIPAA</span>
+        <span class="tag">Audit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-in">
+  <div class="section-label">Featured Projects</div>
+  <h2 class="section-title">Automation<br>in Action</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div>
+        <div class="project-num">01 / Agentic AI</div>
+        <div class="project-title">Workato Genie AI Assistants</div>
+        <p class="project-desc">Designed and deployed AI-powered Genie assistants to support internal IT teams. These agents autonomously handle troubleshooting queries, generate workflow recommendations, and surface operational insights — reducing manual IT intervention and improving resolution time.</p>
+        <div class="project-outcome">Automated IT triage & real-time workflow intelligence for enterprise teams</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-item">Workato</span>
+        <span class="stack-item">Genie AI</span>
+        <span class="stack-item blue">Agentic</span>
+        <span class="stack-item blue">Salesforce</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-num">02 / MCP Server</div>
+        <div class="project-title">MCP Server for Agentic API Recipes</div>
+        <p class="project-desc">Pioneered the creation of a Model Context Protocol (MCP) server to expose specific Agentic AI API recipes — enabling AI agents to discover and invoke integration workflows dynamically. A bleeding-edge capability bridging LLMs with enterprise automation systems.</p>
+        <div class="project-outcome">AI agents can now autonomously invoke Workato integration recipes via MCP</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-item">MCP</span>
+        <span class="stack-item">Workato</span>
+        <span class="stack-item orange">LLM APIs</span>
+        <span class="stack-item blue">REST</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-num">03 / Revenue Automation</div>
+        <div class="project-title">Revenue System Integration with Workato & MuleSoft</div>
+        <p class="project-desc">Led integration strategy for revenue-impacting systems, building robust automation workflows across Salesforce, LinkedIn, Oracle Subscription Management, SAP Litmos, and FNT. Designed for scalability to support rapid business growth without manual bottlenecks.</p>
+        <div class="project-outcome">Scalable revenue operations automation across 5+ enterprise platforms</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-item">Workato</span>
+        <span class="stack-item blue">MuleSoft</span>
+        <span class="stack-item">Salesforce</span>
+        <span class="stack-item">Oracle</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-num">04 / Financial Services</div>
+        <div class="project-title">Advisor Portal — API-Led Architecture</div>
+        <p class="project-desc">Architected a full API-led integration layer for an investment advisor portal using MuleSoft's three-tier model (System, Process, Experience). Built RAML-defined RESTful APIs exposing investment account data, client profiles, and portfolio information from Salesforce and financial backends.</p>
+        <div class="project-outcome">Clean API layer enabling real-time advisor access to investment data</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-item blue">MuleSoft</span>
+        <span class="stack-item blue">RAML</span>
+        <span class="stack-item">Salesforce</span>
+        <span class="stack-item orange">Finance</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-num">05 / Healthcare</div>
+        <div class="project-title">HIPAA-Compliant Healthcare Automation</div>
+        <p class="project-desc">Developed HIPAA-compliant automation pipelines for healthcare EDI transactions (837 claims, 834 enrollment) using middleware tools. Integrated partner systems to streamline eligibility checks and claims processing, with centralized exception handling and full audit trails.</p>
+        <div class="project-outcome">Compliant, end-to-end automation of healthcare claims & eligibility pipelines</div>
+      </div>
+      <div class="project-stack">
+        <span class="stack-item orange">HIPAA</span>
+        <span class="stack-item">EDI 837</span>
+        <span class="stack-item">EDI 834</span>
+        <span class="stack-item blue">Audit</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <div class="section-label">Career Journey</div>
+  <h2 class="section-title">12+ Years of<br>Integration Leadership</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Nov 2025 – Present</div>
+      <div class="timeline-role">Integration Consultant</div>
+      <div class="timeline-company">TCS — Ontario, Canada</div>
+      <ul class="timeline-bullets">
+        <li>API-led architecture design for advisor portals using MuleSoft system, process & experience APIs</li>
+        <li>RESTful API development with RAML for investment and client portfolio data</li>
+        <li>Backend integration with Salesforce, Onevest, and internal financial systems</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Feb 2022 – Oct 2025</div>
+      <div class="timeline-role">Senior Integration Engineer</div>
+      <div class="timeline-company">Isteer — Ontario, Canada</div>
+      <ul class="timeline-bullets">
+        <li>Led integration strategy for revenue-critical systems using Workato and MuleSoft</li>
+        <li>Designed Workato Genie AI assistants for automated IT support and operational insights</li>
+        <li>Experimented with MCP servers to expose Agentic AI API recipes</li>
+        <li>Built real-time Teams-based monitoring frameworks for business visibility</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Nov 2020 – May 2022</div>
+      <div class="timeline-role">MuleSoft Lead</div>
+      <div class="timeline-company">Infosys Ltd — Singapore</div>
+      <ul class="timeline-bullets">
+        <li>Primary technical liaison for Revenue teams, translating business needs into integration workflows</li>
+        <li>Led CI/CD implementation, design reviews, and architectural improvements</li>
+        <li>Oversaw production support and root cause analysis across CPQ and subscription systems</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Mar 2018 – Nov 2020</div>
+      <div class="timeline-role">Senior Project Consultant</div>
+      <div class="timeline-company">AET / DXC — Singapore</div>
+      <ul class="timeline-bullets">
+        <li>Directed end-to-end integrations between SAP and maritime systems (IMOS, NS5)</li>
+        <li>Developed dashboard for purchase order error visibility and stakeholder review</li>
+        <li>Implemented audit and compliance features ensuring data integrity</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2013 – 2017</div>
+      <div class="timeline-role">Earlier Roles</div>
+      <div class="timeline-company">Accenture (Netherlands) · Cognizant (India)</div>
+      <ul class="timeline-bullets">
+        <li>Led platform migration from Message Broker to Axway for financial services at DLL</li>
+        <li>HIPAA-compliant healthcare automation pipelines for EDI 837 & 834 transactions</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="fade-in">
+  <div class="section-label">Tech Stack</div>
+  <h2 class="section-title">Tools &<br>Platforms</h2>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <span class="tool-icon">⚡</span>
+      <div class="tool-name">Workato</div>
+      <div class="tool-type">iPaaS · Agentic</div>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">🔌</span>
+      <div class="tool-name">MuleSoft</div>
+      <div class="tool-type">Integration Platform</div>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">🤖</span>
+      <div class="tool-name">Zapier AI</div>
+      <div class="tool-type">Automation · AI</div>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">🧠</span>
+      <div class="tool-name">MCP Servers</div>
+      <div class="tool-type">Agentic Protocol</div>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">☁️</span>
+      <div class="tool-name">Salesforce</div>
+      <div class="tool-type">CRM · Platform</div>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">🔷</span>
+      <div class="tool-name">Azure</div>
+      <div class="tool-type">Cloud · Logic Apps</div>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">❄️</span>
+      <div class="tool-name">Snowflake</div>
+      <div class="tool-type">Data Cloud</div>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">📦</span>
+      <div class="tool-name">SAP</div>
+      <div class="tool-type">ERP · Litmos</div>
+    </div>
+  </div>
+
+  <!-- CERTS -->
+  <div style="margin-top: 4rem;">
+    <div class="section-label">Certifications</div>
+    <div class="certs-row" style="margin-top: 1.5rem;">
+      <div class="cert-badge"><span class="cert-icon">🏆</span><span class="cert-name">MuleSoft Certified Architect</span></div>
+      <div class="cert-badge"><span class="cert-icon">⚡</span><span class="cert-name">MuleSoft Certified Developer – Mule 4</span></div>
+      <div class="cert-badge"><span class="cert-icon">🔗</span><span class="cert-name">Workato Partner Certification</span></div>
+      <div class="cert-badge"><span class="cert-icon">🔷</span><span class="cert-name">Azure Fundamentals AZ-900</span></div>
+      <div class="cert-badge"><span class="cert-icon">🤖</span><span class="cert-name">Azure AI Fundamentals AI-900</span></div>
+      <div class="cert-badge"><span class="cert-icon">🪟</span><span class="cert-name">BizTalk Server 2006 R2</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+  <div class="contact-block">
+    <div class="contact-info">
+      <div class="contact-title">Let's Build<br><span>Something</span><br>Intelligent</div>
+      <div class="contact-detail">
+        <span class="icon">📧</span>
+        <span>thejunagaraj@gmail.com</span>
+      </div>
+      <div class="contact-detail">
+        <span class="icon">📞</span>
+        <span>+1 647 763 7167</span>
+      </div>
+      <div class="contact-detail">
+        <span class="icon">📍</span>
+        <span>Ontario, Canada</span>
+      </div>
+      <div style="margin-top: 2rem;">
+        <a href="mailto:thejunagaraj@gmail.com" class="btn-primary">Start a Conversation →</a>
+      </div>
+    </div>
+    <div class="contact-visual">
+      <div class="orbit-ring"><div class="orbit-dot"></div></div>
+      <div class="orbit-ring"><div class="orbit-dot"></div></div>
+      <div class="orbit-ring"><div class="orbit-dot"></div></div>
+      <div class="orbit-center">🤖</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">© 2026 Thejashwini Nagaraj · Integration & Agentic Automation</div>
+  <div class="footer-text">Built to showcase 12+ years of enterprise excellence</div>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section, .hero');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      const top = s.offsetTop - 100;
+      if (window.scrollY >= top) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
